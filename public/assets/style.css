@@ -1,0 +1,252 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #eef2f7; display: flex; justify-content: center; min-height: 100vh; }
+.mobile-shell { width: 100%; max-width: 430px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 24px rgba(0,0,0,.08); }
+.topbar { background: #1e3a8a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.topbar h1 { margin: 0; font-size: 16px; }
+.badge { background: rgba(255,255,255,.18); padding: 3px 8px; border-radius: 999px; font-size: 12px; text-transform: uppercase; }
+.content { padding: 14px; flex: 1; padding-bottom: 76px; }
+.card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.status-available { color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status-borrowed { color: #b91c1c; background: #fee2e2; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+input, select, button { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 6px; font-size: 14px; }
+button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+button.secondary { background: #64748b; }
+button.danger { background: #dc2626; }
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+.btn-sm { width: auto; padding: 6px 10px; margin-top: 0; font-size: 12px; }
+.alert { padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; background: #dbeafe; color: #1e3a8a; }
+.bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 430px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; }
+.bottom-nav a { flex: 1; text-align: center; padding: 10px 4px; text-decoration: none; color: #475569; font-size: 12px; font-weight: 600; }
+.bottom-nav a.active { color: #2563eb; background: #eff6ff; }
+.auth-wrapper {
+  padding: 16px;
+}
+
+.auth-box {
+  position: relative;
+  background: #f1f5f9;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.auth-hero-panel {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 22px 20px 28px;
+  border-bottom-right-radius: 48px;
+  text-align: center;
+  transition: all 0.35s ease;
+}
+
+.auth-box.active .auth-hero-panel {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 16px;
+}
+
+.auth-hero-panel h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.auth-hero-panel p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #dbeafe;
+  line-height: 1.45;
+}
+
+.ghost-btn {
+  width: auto;
+  padding: 8px 20px;
+  margin-top: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.auth-forms {
+  padding: 20px 18px 22px;
+  background: #ffffff;
+  border-top-left-radius: 28px;
+  margin-top: -12px;
+}
+
+.auth-panel {
+  display: none;
+}
+
+.auth-panel.is-visible {
+  display: block;
+}
+
+.auth-panel h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.auth-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.auth-submit {
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  background: #1e3a8a;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.demo-hint {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 18px;
+  }
+
+  .mobile-shell {
+    max-width: 1180px;
+    min-height: calc(100vh - 36px);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 16px 24px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .content {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 28px 32px;
+  }
+
+  .card {
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  input,
+  select,
+  button {
+    max-width: 420px;
+  }
+
+  .bottom-nav {
+    position: sticky;
+    top: 0;
+    grid-column: 1;
+    grid-row: 2;
+    width: 220px;
+    max-width: none;
+    height: 100%;
+    min-height: calc(100vh - 36px);
+    flex-direction: column;
+    justify-content: flex-start;
+    border-top: 0;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  .bottom-nav a {
+    flex: 0 0 auto;
+    min-width: 110px;
+    padding: 13px 16px;
+  }
+
+  .auth-wrapper {
+    width: 100%;
+    padding: 8px 0 4px;
+  }
+
+  .auth-box {
+    max-width: 920px;
+    margin: 12px auto 4px;
+    display: grid;
+    grid-template-columns: 42% 58%;
+  }
+
+  .auth-hero-panel {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom-right-radius: 80px;
+    padding: 42px;
+  }
+
+  .auth-box.active .auth-hero-panel {
+    border-bottom-left-radius: 80px;
+    border-bottom-right-radius: 16px;
+  }
+
+  .auth-hero-panel h2 {
+    font-size: 30px;
+  }
+
+  .auth-hero-panel p {
+    max-width: 290px;
+    font-size: 15px;
+  }
+
+  .auth-forms {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top-left-radius: 0;
+    margin-top: 0;
+    padding: 42px 54px;
+  }
+
+  .auth-panel h3 {
+    font-size: 24px;
+  }
+
+  .auth-sub {
+    font-size: 14px;
+  }
+
+  input,
+  button,
+  select {
+    font-size: 15px;
+  }
+}
